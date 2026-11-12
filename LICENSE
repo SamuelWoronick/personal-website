@@ -1,0 +1,399 @@
+Limited AI Reciprocity License
+Version 1.0
+Custom reference: LicenseRef-Limited-AI-Reciprocity-1.0
+
+Copyright (c) 2026 Samuel Woronick
+
+1. Definitions
+
+"Materials" means content the licensor designates under this version,
+including software, documentation, media and datasets, to the extent the
+licensor may license it.
+
+"You" means the individual or legal entity exercising these permissions.
+For authorized work on an organization's behalf, the organization is the
+licensee responsible for those acting for it.
+
+"Artificial General Intelligence" (AGI) means the capacity to learn,
+reason, transfer knowledge across substantially different domains and
+solve unfamiliar problems across a broad range of intellectual tasks at or
+above ordinarily attainable human proficiency, without separate redesign
+for each domain.
+
+"AI Model" means an engineered system embodying non-human intelligence
+that has attained AGI or has a technically credible path to AGI by scaling
+its existing design, regardless of architecture or physical medium.
+
+Scaling includes increasing capacity, computation, memory, training time,
+diversity of experience or interacting units while retaining core learning
+and reasoning mechanisms. Assess credibility at training using
+then-available technical evidence, including demonstrated transfer,
+documented scaling behavior and results from substantially similar
+designs. Success need not be proved. Speculation, ambition, shared
+building blocks or hypothetical replacement of core mechanisms alone is
+insufficient.
+
+Exclude systems inherently confined to narrow tasks or domains, including
+conventional compilers, dedicated chess engines and database query
+optimizers. Restricted interfaces, specialized deployment or fine-tuning
+alone do not exclude an otherwise qualifying system.
+
+"Model State" means information embodying a version's capabilities
+wherever stored, including weights, parameters, rules, knowledge bases,
+decision structures and persistent memory. Include persistent records
+systematically created or revised to change future learned behavior or
+decision policies. Exclude histories, preferences and reference records
+used solely for context retrieval or explicit user settings. For mixed
+records, include the information embodying learned behavior or policy.
+
+"Training" means using Materials or inputs prepared from them (including
+excerpts, annotations, embeddings and synthetic examples) to create or
+change an AI Model's capabilities by incorporating information into Model
+State. It includes pretraining, fine-tuning, distillation and manual or
+automated construction or revision of rules or knowledge bases.
+
+Assess integrated systems as a whole. Training a component contributing to
+Model State under a coordinated plan to build or change a qualifying
+system counts as Training that system, including preliminary stages. Later
+integration does not retroactively cover independent development of narrow
+tools.
+
+"Covered Version" means an AI Model produced by Training or further stages
+of the same plan. A plan includes coordinated or substantially
+predetermined stages toward the same intended model despite separate
+approvals, funding, scheduling, commissions, teams or organizations.
+Nominal division cannot break continuity. Anticipating improvements alone
+cannot extend it.
+
+Consider all circumstances, including specifications, roadmaps,
+commitments, resource allocations, coordinated objectives and intended
+roles of intermediate versions. No factor controls alone, including
+changes of ownership, personnel, funding, organization or legal entity.
+
+"Team" means people directly developing or testing the version under your
+direction or a joint research agreement, including employees and
+contractors. Organizational affiliation alone is insufficient.
+
+"Patent License" means a worldwide, nonexclusive, royalty-free license for
+each patent's term to make, have made, use, offer for sale, sell, import
+and otherwise transfer the specified subject matter. It covers claims the
+grantor can license without payment to others that are necessarily
+infringed by practicing that subject matter as specified. Modifications
+and combinations are covered only to the extent the same claims would
+necessarily be infringed without those changes.
+
+2. Grant of Rights
+
+Subject to Sections 1 through 6, the licensor grants you worldwide,
+nonexclusive, royalty-free permission to use, copy, modify, merge,
+publish, distribute, publicly display, publicly perform, sublicense and
+sell copies of the Materials and authorize others to do so, including
+extraction and reuse of all or part of a database under applicable sui
+generis database rights the licensor controls. This grant is irrevocable
+for the licensed rights' duration, subject to Section 7.
+
+The licensor grants each recipient the Patent License for the Materials as
+supplied, subject to Section 7. No trademark rights are granted. Only this
+version applies unless the licensor separately offers another.
+
+Include the copyright notice and this license in all copies or substantial
+portions of the Materials. Datasets and collections may consolidate
+notices and licenses in an accompanying file or accessible metadata
+identifying each item's terms. Preserve these conditions in sublicenses.
+Third-party components remain under their own terms. Preserve all required
+notices.
+
+This license leaves fair use and all acts requiring no permission
+unaffected, including independent application of facts, ideas, principles,
+methods and general knowledge in AI systems or otherwise where no licensed
+rights are needed.
+
+Conditions apply whenever you rely on these permissions. Affirmative
+acceptance after opportunity for review also constitutes a promise to the
+licensor to observe applicable conditions, with identical scope,
+exceptions and cure provisions, to the extent an enforceable agreement
+results. Receipt alone is not acceptance.
+
+3. AI Training and Reciprocity
+
+Permission to reproduce, adapt, extract or reuse Materials for Training is
+expressly conditioned on compliance with Sections 3 through 5, whether or
+not the resulting model is a derivative work. No minimum corpus share or
+measurable influence is required.
+
+Publish each Covered Version under Section 4 by its first Release Event
+and meet all continuing duties thereafter. Private research, Training and
+testing may continue without publication. No publication is required
+absent a Release Event.
+
+Training excludes using software solely to train on unrelated data,
+ordinary inference, evaluation, indexing and retrieval solely for context.
+A separate retrieval-only index is outside Model State. If you later train
+an AI Model on inputs or outputs prepared from Materials, that training is
+covered subject to Section 6. Do not knowingly supply Materials for uses
+violating these conditions.
+
+A "Release Event" occurs when you do any of the following.
+
+(a) Transfer the version or any Model State outside the Team.
+(b) Allow anyone outside the Team to use the version, including through a
+    hosted service, demo or API.
+(c) Use the version in production, including internally, by using it or
+    its outputs for operational work or real decisions beyond research,
+    development or testing.
+
+Paragraph (c) exempts exclusively personal, noncommercial use by an
+individual who keeps the version and Model State private, permits no other
+user and performs no such work for an organization.
+
+Paragraphs (a) and (b) exempt provider access solely for storage,
+transmission, backup, computation, security or audit on your behalf.
+Providers and subcontractors must be bound to keep Model State
+confidential and use it exclusively for those services. They may neither
+use it for their own training nor make it available for independent use.
+You remain responsible. Production and customer access through providers
+still count.
+
+4. Open Publication
+
+4.1 Required components
+
+Publish the actual version involved for free public download in documented
+formats, with machine-readable, inspectable and modifiable code and Model
+State.
+
+(a) Architecture and complete Model State, including actual trained
+    weights, base weights and adapters. For hardware or other media,
+    supply designs, specifications and configuration needed to recreate
+    the state.
+(b) Complete source code, settings, dependencies and instructions for data
+    preparation, training and operation. Supply procedures and design
+    records for uncoded steps. Identify special equipment.
+(c) Methods, data sources, selection, filtering, labeling and processing.
+    Identify available datasets and acquisition methods. Describe
+    unavailable data sufficiently to guide substitution. Raw data is
+    required only where part of required Model State.
+(d) Intended tasks, representative benchmarks or equivalent tests,
+    evaluation procedures, metrics, results, material limitations and
+    training and evaluation resources. Identify and justify estimates.
+
+A substitute model, weights alone or API access alone cannot satisfy this
+section.
+
+Each pre-existing base model incorporated into or needed to run the
+version must independently satisfy this section's disclosure and licensing
+requirements.
+
+For generally available, general-purpose infrastructure such as operating
+systems, drivers, firmware, compilers and hardware, identification of
+exact versions or specifications, relevant settings and acquisition and
+usage instructions suffices. This exception excludes base models, Model
+State, model-specific code or procedures and dependencies supplying
+model-specific capabilities or concealing required steps.
+
+Enable a skilled practitioner to build a model with comparable
+capabilities across all principal tasks offered or used, assessed against
+disclosed tests, metrics and limitations. For each task explain what
+performance would be comparable and why, giving expected variation across
+runs or substitute datasets and the basis for estimates. If variation
+cannot reasonably be estimated, explain uncertainty and give observable
+criteria. Neither identical results nor proof of independent
+reconstruction is required.
+
+Mechanical transformations without further training, including conversion,
+compilation and fixed precision reduction, leave the underlying version
+and its disclosure duties intact. Releasing a transformed form releases
+that version. By each form's first release also supply its transformed
+state or the tools, settings and instructions to reproduce the
+transformation.
+
+4.2 Rights and restrictions
+
+Omit credentials, private keys and unrelated confidential infrastructure
+details. Supply placeholders and setup instructions as needed. This
+license neither authorizes protected disclosures nor requires unlawful
+acts. If law, confidentiality or third-party rights prevent complete
+lawful publication, resolve the conflict before any Release Event or
+Section 5 update, or separately obtain Training permission and all other
+necessary rights.
+
+Identify boundaries of original Materials, including protected portions
+retained in adaptations. They retain this license and Section 2 notices.
+This license does not authorize relicensing those portions on different
+terms. Their inclusion alone does not prevent compliance. This exception
+excludes new contributions and does not cover Model State merely because
+Materials were used in Training.
+
+For all other components and contributions, identify mutually compatible
+terms allowing everyone to use, study, modify and redistribute for any
+purpose, including commercially. Permissive and copyleft terms,
+attribution and same-term sharing of modifications qualify if consistent
+with these freedoms. This license alone and terms imposing comparable
+publication duties on independent later training do not qualify. You may
+charge for services.
+
+Grant everyone the Patent License under all qualifying claims you control
+for released components separately and together, including documented
+training and operation. This grant survives the end of hosting and
+termination of your permissions. Identify applicable grants. Existing
+terms suffice to the extent they provide this coverage.
+
+4.3 Access and duration
+
+Give recipients and remote users a prominent release link. Independent
+public archives and links to qualifying third-party releases are
+permitted. Free registration and reasonable rate limits are permitted if
+anyone can obtain the complete release within reasonable time without
+individual approval. Promptly restore or replace failed links to the same
+components. You remain responsible for complete access throughout the
+Release Period. Do not proceed with a Release Event unless you can comply.
+
+The "Release Period" runs from the first Release Event through three years
+after the latest applicable event for the version or any mechanical form.
+
+(a) The first Release Event.
+(b) Your last transfer of the version or any Model State outside the Team.
+(c) Your cessation of distribution, access outside the Team or production
+    use, whichever ends last.
+
+Maintain availability throughout ongoing activity. Resumption renews the
+duty and extends the deadline. Disregard exempt provider access,
+independent transfers by others, hosting solely to comply with Sections 4
+or 5 and downloads from that hosting.
+
+5. Continuous Learning
+
+For a Covered Version automatically learning from continuing observations
+during operation, you may treat successive routine updates as one version
+for publication and retention. No duties here begin before the first
+Release Event.
+
+5.1 Checkpoints
+
+Publish the actual initial state and all Section 4 components by that
+event. At the later of that event and learning's start, publish the
+then-current state, update mechanism, settings, data selection procedures
+and resumption instructions. This state and each resumption state count as
+checkpoints.
+
+While learning continues, publish actual current checkpoints at least
+every 30 days from the first Release Event or latest checkpoint, whichever
+is later. Immediately publish the final state upon suspension or
+cessation, however brief the interval, and the starting state upon
+resumption. Observation gaps alone do not suspend learning.
+
+Date and version each state and update affected disclosures. Differences
+from retained checkpoints suffice with tools and instructions for exact
+reconstruction. Only intervening routine states may go unpublished. Each
+checkpoint deadline is a Section 7 publication deadline.
+
+Ordinary service access does not accelerate publication. If you otherwise
+transfer any updated Model State outside the Team, offer a distinct
+version externally or deploy a distinct version in production, publish the
+actual state and required disclosures by that event. The provider
+exception in Section 3 and transformation rule in Section 4.1 still apply.
+Publication solely to satisfy this section triggers no further deadline.
+
+Apply Sections 3 and 4 separately to Covered Versions from separately
+planned stages, batch retraining outside the process or architecture or
+learning mechanism changes.
+
+5.2 Retention
+
+The series retention period ends when both the Release Period for the
+series has ended and three years have passed since the final checkpoint
+fell due. Until then retain the initial release, all starting, suspension
+and final states, each state requiring publication upon separate transfer,
+distinct deployment or offering, and each UTC calendar year's last
+published checkpoint.
+
+Instead of Section 4.3's general retention period, retain other routine
+checkpoints for three years from publication. Throughout each required
+term preserve all disclosures, tools and earlier states needed for
+reconstruction and use. Exact standalone copies may replace chains of
+differences. Section 7 governs extensions.
+
+Only actually published states qualify under Section 6. Permitted
+retirement preserves published status.
+
+6. Independent Subsequent Development
+
+After compliant publication under Section 4 and, where applicable, Section
+5, anyone, including you, may independently build on that release under
+its components' terms, even for proprietary projects. That use alone
+imposes no publication or license inheritance duty under this license.
+
+Training history alone does not make outputs of compliant releases inputs
+prepared from Materials. This exception excludes outputs reproducing
+protected portions or generated by resupplying Materials or inputs
+prepared from them. Section 2 always applies.
+
+Neither exception covers remaining planned stages or renewed Training
+using Materials or inputs prepared from them. Publishing intermediate
+checkpoints leaves planned final versions covered and existing duties
+intact.
+
+For work begun in reasonable good-faith reliance on an actual public
+release apparently complying with Sections 4 and 5 as applicable,
+independent recipients may treat it as compliant under this section and
+continue, finish and distribute that work despite later discovering
+upstream defects. This protection applies only if, when beginning the
+work, they neither knew nor reasonably should have known of the defect.
+Anyone who caused, participated in or concealed it is ineligible.
+
+Recipients of that work enjoy equivalent protection on the same
+conditions. It excludes new projects begun with notice, excuses neither
+publishers nor fresh use of Materials and grants no third-party rights in
+works or patents.
+
+7. Termination and Reinstatement
+
+Correct the following defects without termination by promptly beginning
+reasonable corrective efforts upon discovery and completing correction
+within 30 days of discovery.
+
+(a) Inadvertent notice, attribution or linking errors.
+(b) Unintended temporary interruptions after complete publication.
+(c) Inadvertent defects or omissions in timely releases that do not
+    materially impair access, legal reuse, inspection, modification,
+    operation, evaluation or reconstruction.
+
+Permissions terminate upon failure of either corrective condition. No
+grace applies to missed publication or checkpoint deadlines, missing
+required Model State or missing required grants. All violations outside
+the grace provision terminate permissions immediately.
+
+Correction within 30 days of first learning of a violation automatically
+reinstates permissions prospectively. The two 30-day periods do not run
+consecutively. Later reinstatement requires licensor consent.
+Reinstatement neither erases past liability nor permits continued
+noncompliance. Compliant recipients retain their rights despite another's
+violation.
+
+Cure missed deadlines by completing publication and satisfying continuing
+duties. Maintain late initial releases and late checkpoints with
+everything needed for use through the later of the applicable retention
+deadline under Sections 4 and 5 and three years after complete
+publication.
+
+Despite termination, permission continues solely for required correction,
+including necessary copying, publication and maintenance of required
+public access. It excludes further Training and production.
+
+8. Disclaimer and Limitation of Liability
+
+THE MATERIALS ARE PROVIDED "AS IS". THE AUTHORS AND COPYRIGHT HOLDERS
+DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE FULLEST
+EXTENT PERMITTED BY LAW, THE AUTHORS AND COPYRIGHT HOLDERS WILL NOT BE
+LIABLE FOR ANY CLAIM, DAMAGE, OR OTHER LIABILITY ARISING FROM THE
+MATERIALS OR THEIR USE, WHETHER IN CONTRACT, TORT, OR OTHERWISE.
+
+9. Severability
+
+Where lawful, narrow an unenforceable provision only as necessary to
+enforce it. If impossible, sever it and preserve the remainder. Training
+permission and publication duties under Sections 3 through 5 are
+inseparable. To the extent publication remains unenforceable, sever the
+corresponding Training permission. Other permissions and acts requiring
+none remain unaffected.
