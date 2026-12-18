@@ -1,1 +1,35 @@
-theme: minima
+# Identity and contact
+title: Samuel Woronick
+description: Projects, publications, and notes on computing, physics, and engineering.
+email: hello@example.com
+instagram_url: https://www.instagram.com/samworonick
+profile_image: /assets/profile.jpg
+age_key_file: /assets/age1pq1.txt
+
+# For a project site, set baseurl to the repository path, e.g. "/my-site".
+url: ""
+baseurl: ""
+timezone: America/New_York
+
+# Kramdown prepares the math markup. MathJax typesets it on post pages.
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+
+permalink: /blog/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      topic: General
+
+# Keep local dependencies and repository documentation out of the published site.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - vendor

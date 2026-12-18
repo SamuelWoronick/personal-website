@@ -1,0 +1,21 @@
+{% comment %}
+  Each entry supplies a date, title and URL. Only the main blog list
+  shows topics, since the tag index already groups posts by topic.
+{% endcomment %}
+<ul class="entry-list{% if include.show_topic %} blog-list{% endif %}">
+  {% for entry in include.entries %}
+    <li>
+      <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">
+        {{ entry.date | date: '%B %-d, %Y' }}
+      </time>
+
+      <a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }}</a>
+
+      {% if include.show_topic %}
+        <a class="entry-tag" href="{{ '/blog/tags/' | relative_url }}#{{ entry.topic | slugify }}">
+          {{ entry.topic | escape }}
+        </a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

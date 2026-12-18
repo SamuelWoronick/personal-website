@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+<article class="post">
+  <a class="back-link" href="{{ '/blog/' | relative_url }}">← All posts</a>
+
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.last_modified_at %}
+        · Updated
+        <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">
+          {{ page.last_modified_at | date: '%B %-d, %Y' }}
+        </time>
+      {% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <aside class="disclaimer" aria-label="Personal views disclaimer">
+    <h2>Disclaimer</h2>
+    <p>
+      The views expressed here are my own and do not represent those of my employer or academic institution. They
+      reflect my perspective at the time of publication. I reserve the right to change my mind at any time— especially
+      when presented with a better argument.
+    </p>
+  </aside>
+</article>

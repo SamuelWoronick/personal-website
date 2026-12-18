@@ -1,0 +1,24 @@
+# Order here controls the navigation bar. Entries with descriptions also
+# appear as homepage cards, in the same order.
+- title: Home
+  url: /
+
+- title: Blog
+  url: /blog/
+  icon: blog
+  description: Opinions I want to share
+
+- title: Projects
+  url: /projects/
+  icon: code
+  description: Things I made myself
+
+- title: Publications
+  url: /publications/
+  icon: layers
+  description: Research I support at work
+
+# The homepage button uses this same PDF link.
+- title: Resume
+  url: /assets/resume.pdf
+  resume: true

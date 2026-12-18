@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 266" role="img" aria-labelledby="title desc">
+  <title id="title">Binary symmetric channel</title>
+  <desc id="desc">Straight paths preserve the bit with probability one minus p. Dashed paths flip it with probability p.</desc>
+  <defs>
+    <marker id="keep" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#163a60"/></marker>
+    <marker id="flip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#13756f"/></marker>
+  </defs>
+  <rect width="520" height="266" rx="12" fill="#f6f8fb"/>
+  <g fill="none" stroke-width="2.5">
+    <path d="M107 84H409 M107 218H409" stroke="#163a60" marker-end="url(#keep)"/>
+    <path d="M105 94L411 207 M105 208L411 95" stroke="#13756f" stroke-dasharray="7 5" marker-end="url(#flip)"/>
+    <g fill="white" stroke="#163a60">
+      <circle cx="80" cy="84" r="26"/><circle cx="80" cy="218" r="26"/>
+      <circle cx="440" cy="84" r="26"/><circle cx="440" cy="218" r="26"/>
+    </g>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="22" text-anchor="middle" fill="#163a60">
+    <text x="80" y="36">Sent</text><text x="440" y="36">Received</text>
+    <text x="80" y="92">0</text><text x="440" y="92">0</text>
+    <text x="80" y="226">1</text><text x="440" y="226">1</text>
+    <g font-family="Georgia,serif" font-style="italic" font-size="24">
+      <text x="260" y="70">1 − p</text><text x="260" y="249">1 − p</text>
+      <g fill="#13756f"><text x="174" y="153">p</text><text x="346" y="153">p</text></g>
+    </g>
+  </g>
+</svg>

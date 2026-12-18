@@ -1,0 +1,8 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+---
+
+{% assign entries = site.data.publications | sort: "date" | reverse %}
+{% include entry-list.html entries=entries %}
