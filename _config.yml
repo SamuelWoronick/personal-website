@@ -7,8 +7,8 @@ profile_image: /assets/profile.jpg
 age_key_file: /assets/age1pq1.txt
 
 # For a project site, set baseurl to the repository path, e.g. "/my-site".
-url: "https://samuelworonick.github.io"
-baseurl: "/personal-website"
+url: "https://fermi-paradox.space"
+baseurl: ""
 timezone: America/New_York
 
 # Kramdown prepares the math markup. MathJax typesets it on post pages.
