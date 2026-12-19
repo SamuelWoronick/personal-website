@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#163a60" />
-  <text
-    x="32"
-    y="40"
-    text-anchor="middle"
-    font-family="Arial,sans-serif"
-    font-size="25"
-    font-weight="bold"
-    fill="white"
-  >
-    SW
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Fermi Paradox — Ringed planet</title>
+  <rect width="48" height="48" rx="10" fill="#293c56"/>
+  <g transform="rotate(-32 24 24)" stroke="#ffc58d" stroke-width="2.6" fill="none">
+    <circle cx="24" cy="24" r="14"/>
+    <ellipse cx="24" cy="24" rx="23" ry="5"/>
+    <circle cx="43" cy="14" r="1.4" fill="#ffc58d"/>
+  </g>
 </svg>

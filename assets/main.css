@@ -1,17 +1,30 @@
-/* 1. Shared colors, spacing and type ------------------------------------- */
+/*
+ *  1. Colors and spacing        6. Blog, project and publication lists
+ *  2. Sky and typography        7. Articles, diagrams and mathematics
+ *  3. Layout and controls       8. Footer
+ *  4. Navigation                9. Keyboard access and reduced motion
+ *  5. Homepage and orbits      10. Embedded SVG artwork
+ *
+ * Each section includes its own narrow-screen adjustments.
+ * Keep three-suns.gif beside this stylesheet in assets/.
+ */
+
+/* 1. Colors and spacing ---------------------------------------------------- */
 
 :root {
-  --surface: #fff;
-  --subtle: #f6f8fb;
-  --text: #24344a;
-  --heading: #153657;
-  --primary: #163a60;
-  --link: #214e7b;
-  --link-hover: #096a9c;
-  --accent: #f0f6fc;
-  --border: #dce4ed;
+  --surface: #26354c;
+  --subtle: #233147;
+  --text: #e0e9f5;
+  --heading: #fff8ee;
+  --primary: #ffc58d;
+  --link: #ffd3a8;
+  --link-hover: #fff4d9;
+  --accent: #42557066;
+  --border: #91acc054;
+
+  /* Shared page margins and type scale. */
   --gutter: 32px;
-  --heading-space: 70px;
+  --heading-space: 54px;
   --small-text: 14px;
   --radius: 6px;
 }
@@ -23,24 +36,33 @@
   }
 }
 
-
-/* 2. Base typography --------------------------------------------------- */
+/* 2. Sky and typography ---------------------------------------------------- */
 
 * {
   box-sizing: border-box;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--surface);
+  /* Layers run front to back. The SVG tile repeats over a warm glow and a blue sky. */
+  background:
+    var(--star-field) repeat 0 0 / 480px 480px,
+    radial-gradient(ellipse at 78% 36%, #875a6666, transparent 42%),
+    linear-gradient(125deg, #293c56, #303b56 52%, #26374e);
   color: var(--text);
-  font: 17px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font:
+    17px/1.7 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 
+  /* Older browsers use vh when they cannot follow the mobile viewport with dvh. */
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -82,11 +104,10 @@ p {
   margin: 0 0 18px;
 }
 
-
-/* 3. Page layout and shared controls ----------------------------------- */
+/* 3. Page layout and shared controls --------------------------------------- */
 
 .wrap {
-  width: min(1120px, calc(100% - 2 * var(--gutter)));
+  width: min(1100px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
 
@@ -96,8 +117,6 @@ main {
   min-height: 0;
 }
 
-/* Keep the name and section titles at the same height across pages. */
-.hero,
 .page-heading {
   padding-top: var(--heading-space);
 }
@@ -131,7 +150,7 @@ main {
 }
 
 .button:hover {
-  background: #255581;
+  background: #ffe0b8;
   color: var(--surface);
 }
 
@@ -147,17 +166,25 @@ main {
   height: 18px;
 }
 
-
-/* 4. Navigation -------------------------------------------------------- */
+/* 4. Navigation ------------------------------------------------------------ */
 
 .site-header {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  min-height: 100px;
+  justify-content: space-between;
+  min-height: 86px;
   border-bottom: 1px solid var(--border);
   gap: 24px;
   flex-shrink: 0;
+}
+
+.site-header::before {
+  content: "fermi-paradox.space";
+  background: var(--planet) no-repeat left center / 39px;
+  padding-left: 50px;
+  font: 500 16px/44px monospace;
+  letter-spacing: 0.035em;
+  color: var(--heading);
 }
 
 nav {
@@ -170,29 +197,37 @@ nav a {
   font-size: 15px;
   font-weight: 550;
   text-decoration: none;
-  padding: 8px 15px;
+  padding: 8px 12px;
+  color: var(--text);
   border-radius: var(--radius);
 }
 
+/* The short underline follows the active link color. */
 nav a[aria-current] {
-  background: var(--primary);
-  color: var(--surface);
+  color: var(--primary);
+  background: linear-gradient(currentColor, currentColor) center bottom / 23px
+    2px no-repeat;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 880px) {
+  .site-header {
+    flex-direction: column;
+    padding: 14px 0;
+    gap: 6px;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
   nav a {
-    padding: 7px 10px;
+    padding: 7px 5px;
   }
 }
 
 @media (max-width: 580px) {
-  .site-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    padding: 20px 0;
-  }
-
   nav {
     width: 100%;
     gap: 3px;
@@ -200,44 +235,52 @@ nav a[aria-current] {
 
   nav a {
     font-size: 12px;
-    padding: 7px 9px;
   }
 }
 
-
-/* 5. Homepage ---------------------------------------------------------- */
+/* 5. Homepage and orbits --------------------------------------------------- */
 
 .hero {
+  /* One diameter sets the grid column, the dial and the animation. */
+  --orbit: min(37vw, 396px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 70px;
-  align-items: start;
-  padding-bottom: 74px;
+  grid-template-columns: 1fr var(--orbit);
+  align-items: center;
+  gap: 32px;
+  padding-block: 32px 42px;
+}
+
+.hero-copy {
+  grid-area: 1 / 1;
+}
+
+.hero h1 {
+  font:
+    500 clamp(38px, 5.1vw, 70px)/1.07 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+}
+
+.hero-copy p {
+  max-width: 550px;
+}
+
+.hero-copy p:not(.intro) {
+  max-width: 510px;
+  color: #c3d1e2;
+  font-size: 16px;
 }
 
 .intro {
   font-size: 21px;
   line-height: 1.6;
-  color: #344b64;
+  color: #e3ecfa;
 }
 
-.hero-copy p {
-  max-width: 650px;
-}
-
-.hero-copy p:not(.intro) {
-  color: #58677a;
-  font-size: 16px;
-}
-
+/* The portrait stays in the Jekyll template so this theme needs no HTML changes. */
 .portrait {
-  width: 100%;
-  height: auto;
-  border-radius: 50%;
-  display: block;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 8px solid #f6f8fa;
+  display: none;
 }
 
 .hero-actions {
@@ -247,13 +290,71 @@ nav a[aria-current] {
   margin-top: 28px;
 }
 
+/* Both decorative layers share the second grid cell. */
+.hero::before,
+.hero::after {
+  content: "";
+  grid-area: 1 / 2;
+  width: var(--orbit);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Draw a tick every five degrees, then mask away the center of the dial. */
+.hero::before {
+  background: repeating-conic-gradient(
+    #ffe4be88 0deg 0.32deg,
+    transparent 0.32deg 5deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 96%,
+    black 96.3% 99.5%,
+    transparent 100%
+  );
+}
+
+/* The GIF supplies the motion. The gradient draws two stationary guide rings. */
+.hero::after {
+  background:
+    url("three-suns.gif") center / contain no-repeat,
+    radial-gradient(
+      closest-side,
+      transparent 64%,
+      #40372e 64.3%,
+      transparent 64.8%,
+      transparent 92%,
+      #695545 92.3%,
+      transparent 92.9%
+    );
+
+  /* Screen blends the GIF with the rings, then the whole dial with the sky.
+     Black pixels leave the stars behind them visible. */
+  background-blend-mode: screen;
+  mix-blend-mode: screen;
+}
+
 .explore {
-  padding-bottom: 80px;
+  padding-bottom: 34px;
 }
 
 .explore h2 {
   margin: 0 0 23px;
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font: 500 14px/1.4 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+}
+
+.explore h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
 }
 
 .cards {
@@ -264,11 +365,11 @@ nav a[aria-current] {
 
 .card {
   display: block;
-  padding: 30px;
+  padding: 24px 28px;
   border: 1px solid var(--border);
   border-radius: 10px;
   text-decoration: none;
-  background: var(--accent);
+  background: linear-gradient(115deg, #485e7a99, #394961aa);
   transition:
     transform 0.15s,
     border-color 0.15s,
@@ -277,64 +378,37 @@ nav a[aria-current] {
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #8baac7;
-  box-shadow: 0 8px 24px #193b6010;
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px #10203344;
 }
 
 .card > .icon {
-  width: 34px;
-  height: 34px;
-  color: #3b638d;
+  width: 29px;
+  height: 29px;
+  color: var(--primary);
 }
 
 .card h3 {
   display: flex;
   justify-content: space-between;
-  margin: 23px 0 13px;
+  margin: 15px 0 6px;
+  font-weight: 550;
 }
 
 .card h3 .arrow {
-  color: #6786a5;
+  color: #ffd4ab;
 }
 
 .card p {
   font-size: var(--small-text);
-  color: #617084;
+  color: #c9d7e7;
   margin: 0;
   line-height: 1.8;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 880px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 30px;
-    padding-bottom: 55px;
-  }
-
-  .cards {
-    gap: 12px;
-  }
-
-  .card {
-    padding: 22px;
-  }
-}
-
-@media (max-width: 580px) {
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-    padding-bottom: 42px;
-  }
-
-  .portrait {
-    width: 120px;
-  }
-
-  .hero .intro {
-    font-size: 19px;
+    gap: 16px;
   }
 
   .cards {
@@ -342,20 +416,58 @@ nav a[aria-current] {
   }
 
   .card {
-    padding: 25px;
+    padding: 18px 22px;
   }
 
   .card h3 {
-    margin-top: 18px;
+    margin-top: 0;
   }
 
-  .explore {
-    padding-bottom: 38px;
+  .card > .icon {
+    float: left;
+    margin: 2px 18px 24px 0;
   }
 }
 
+@media (max-width: 800px) {
+  .cards {
+    gap: 12px;
+  }
+}
 
-/* 6. Blog, project and publication lists ------------------------------- */
+@media (max-width: 680px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    --orbit: min(72vw, 290px);
+    padding: 38px 0 32px;
+    gap: 20px;
+  }
+
+  /* In the stacked layout, anchor the ticks over the GIF above the bottom padding. */
+  .hero::before {
+    position: absolute;
+    bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 10.6vw, 54px);
+  }
+
+  .intro {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 580px) {
+  .hero .intro {
+    font-size: 19px;
+  }
+}
+
+/* 6. Blog, project and publication lists ----------------------------------- */
 
 .entry-list {
   list-style: none;
@@ -379,7 +491,7 @@ nav a[aria-current] {
 }
 
 .entry-list time {
-  color: #52677d;
+  color: #c4d3e6;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
@@ -404,7 +516,7 @@ nav a[aria-current] {
   justify-self: start;
   padding: 3px 10px;
   border-radius: 5px;
-  background: #edf3f9;
+  background: #455874;
   color: var(--link);
   font-size: var(--small-text);
   font-weight: 500;
@@ -416,10 +528,6 @@ nav a[aria-current] {
 
 .tag-section:target h2 {
   color: var(--link);
-}
-
-.blog-list > li:nth-child(even) .entry-tag {
-  background-color: #dceaf7;
 }
 
 @media (max-width: 650px) {
@@ -461,8 +569,7 @@ nav a[aria-current] {
   }
 }
 
-
-/* 7. Articles, diagrams and mathematics -------------------------------- */
+/* 7. Articles, diagrams and mathematics ------------------------------------ */
 
 .post {
   max-width: 760px;
@@ -499,7 +606,7 @@ nav a[aria-current] {
 .prose pre {
   overflow: auto;
   padding: 20px;
-  background: #f1f4f8;
+  background: #1d2d43;
   border-radius: var(--radius);
 }
 
@@ -508,13 +615,17 @@ nav a[aria-current] {
 }
 
 .prose blockquote {
-  border-left: 3px solid #88a8c4;
+  border-left: 3px solid #ffac76;
   padding-left: 20px;
-  color: #5f7083;
+  color: #c9d6ea;
   margin-left: 0;
 }
 
+/* The diagrams use dark labels and need a light background. */
 .prose .diagram {
+  background: #f2f6fa;
+  padding: 12px;
+  border-radius: var(--radius);
   display: block;
   width: 100%;
   max-width: 520px;
@@ -548,14 +659,14 @@ nav a[aria-current] {
 
 .post-meta {
   font-size: var(--small-text);
-  color: #697b90;
+  color: #c3d3e7;
 }
 
 .disclaimer {
   margin: 45px 0 25px;
   border-top: 1px solid var(--border);
   padding-top: 23px;
-  color: #647387;
+  color: #c3d3e7;
   font-size: 13px;
 }
 
@@ -570,8 +681,7 @@ nav a[aria-current] {
   }
 }
 
-
-/* 8. Footer ------------------------------------------------------------ */
+/* 8. Footer ---------------------------------------------------------------- */
 
 .site-footer {
   background: var(--subtle);
@@ -587,7 +697,7 @@ nav a[aria-current] {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px 28px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .footer-links > a {
@@ -607,11 +717,17 @@ nav a[aria-current] {
   text-underline-offset: 4px;
 }
 
+@media (max-width: 680px) {
+  .footer-links {
+    flex-direction: column;
+    text-align: center;
+  }
+}
 
-/* 9. Keyboard navigation and reduced motion ---------------------------- */
+/* 9. Keyboard navigation and reduced motion -------------------------------- */
 
 a:focus-visible {
-  outline: 3px solid #1376bb;
+  outline: 3px solid #ffd3a8;
   outline-offset: 5px;
   border-radius: 3px;
 }
@@ -641,4 +757,40 @@ a:focus-visible {
   .card:hover {
     transform: none;
   }
+
+  /* Replace the GIF with three stationary suns when visitors request less motion. */
+  .hero::after {
+    background:
+      radial-gradient(
+        circle at 45% 29%,
+        #fff 3%,
+        #ffad52 4%,
+        #f979231f 10%,
+        transparent 23%
+      ),
+      radial-gradient(circle at 79% 62%, #fff 2%, #ff6932 3%, transparent 15%),
+      radial-gradient(
+        circle at 25% 59%,
+        #fff 2%,
+        #ffcf75 2.5%,
+        transparent 13%
+      ),
+      radial-gradient(
+        closest-side,
+        transparent 92%,
+        #695545 92.3%,
+        transparent 92.9%
+      );
+  }
+}
+
+/* 10. Embedded SVG artwork ------------------------------------------------- */
+
+/* Keep both images inline so the theme only needs one external asset.
+   In the SVG data, %23 encodes a color's # and %3C and %3E encode angle brackets. */
+:root {
+  /* Three groups of dots at different brightnesses and one four-pointed star. */
+  --star-field: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 480'%3E%3Cpath stroke='%23e1efff' opacity='0.27' stroke-linecap='round' stroke-width='1' d='M143 62h.1M257 245h.1M288 93h.1M236 152h.1M300 37h.1M249 206h.1M265 256h.1M103 230h.1M56 11h.1M130 210h.1M399 437h.1M13 212h.1M180 285h.1M216 255h.1M283 221h.1M92 437h.1M28 479h.1M135 291h.1M304 103h.1M403 448h.1M364 438h.1M46 237h.1M366 408h.1M178 452h.1M151 66h.1M117 12h.1M111 444h.1M411 411h.1M138 475h.1M140 362h.1M25 475h.1M390 437h.1M121 258h.1M87 464h.1M314 220h.1M43 42h.1M401 347h.1M41 333h.1M97 67h.1M284 72h.1M224 236h.1M393 392h.1M458 249h.1M417 362h.1M286 123h.1M179 439h.1M155 103h.1M28 209h.1M55 411h.1M219 201h.1M431 30h.1M339 368h.1M45 185h.1M210 85h.1M175 399h.1M250 47h.1M69 123h.1M473 63h.1M416 280h.1M477 153h.1M438 197h.1M211 132h.1M364 208h.1M41 250h.1M17 383h.1M393 48h.1M53 477h.1M324 459h.1M133 273h.1M239 280h.1M46 328h.1M111 165h.1M23 116h.1M56 24h.1'/%3E%3Cpath stroke='%23e1efff' opacity='0.45' stroke-linecap='round' stroke-width='1.5' d='M369 148h.1M101 446h.1M355 477h.1M398 69h.1M212 13h.1M348 364h.1M302 433h.1M316 206h.1M302 333h.1M329 345h.1M79 8h.1M452 105h.1M387 68h.1M270 122h.1M418 337h.1M196 68h.1M412 196h.1M420 385h.1M36 56h.1M312 211h.1M130 289h.1M193 139h.1M100 153h.1M392 243h.1M177 68h.1M225 457h.1M209 241h.1M198 87h.1M458 253h.1'/%3E%3Cpath stroke='%23e1efff' opacity='0.8' stroke-linecap='round' stroke-width='2' d='M153 186h.1M268 325h.1M365 34h.1M138 188h.1M344 35h.1M45 305h.1M262 251h.1'/%3E%3Cpath fill='%23ffdfbc' d='M362 95l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z'/%3E%3C/svg%3E");
+  /* Ringed planet beside the domain name. */
+  --planet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-32 24 24)' stroke='%23ffc58d' stroke-width='1.8' fill='none'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cellipse cx='24' cy='24' rx='23' ry='5'/%3E%3Ccircle cx='43' cy='14' r='1.4' fill='%23ffc58d'/%3E%3C/g%3E%3C/svg%3E");
 }
