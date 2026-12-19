@@ -6,7 +6,7 @@
  *  5. Homepage and orbits      10. Embedded SVG artwork
  *
  * Each section includes its own narrow-screen adjustments.
- * Keep three-suns.gif beside this stylesheet in assets/.
+ * Keep three-body-problem.gif beside this stylesheet in assets/.
  */
 
 /* 1. Colors and spacing ---------------------------------------------------- */
@@ -247,11 +247,21 @@ nav a[aria-current] {
   grid-template-columns: 1fr var(--orbit);
   align-items: center;
   gap: 32px;
-  padding-block: 32px 42px;
+  --dial-top: 32px;
+  padding-block: var(--dial-top) 42px;
 }
 
 .hero-copy {
   grid-area: 1 / 1;
+}
+
+/* Anchor the name to the same top margin as the other page headings.
+   The dial can change size without recentering the introduction. */
+@media (min-width: 681px) {
+  .hero-copy {
+    align-self: start;
+    padding-top: calc(var(--heading-space) - var(--dial-top));
+  }
 }
 
 .hero h1 {
@@ -318,7 +328,7 @@ nav a[aria-current] {
 /* The GIF supplies the motion. The gradient draws two stationary guide rings. */
 .hero::after {
   background:
-    url("three-suns.gif") center / contain no-repeat,
+    url("three-body-problem.gif") center / contain no-repeat,
     radial-gradient(
       closest-side,
       transparent 64%,
@@ -442,7 +452,7 @@ nav a[aria-current] {
     align-items: center;
     position: relative;
     --orbit: min(72vw, 290px);
-    padding: 38px 0 32px;
+    padding: var(--heading-space) 0 32px;
     gap: 20px;
   }
 
