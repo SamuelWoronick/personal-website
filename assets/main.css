@@ -726,6 +726,14 @@ nav a[aria-current] {
   }
 }
 
+.footer-license {
+  margin-top: 12px;
+}
+
+.footer-license a {
+  text-decoration: none;
+}
+
 /* 9. Keyboard navigation and reduced motion -------------------------------- */
 
 a:focus-visible {
