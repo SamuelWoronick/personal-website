@@ -118,12 +118,9 @@ main {
 }
 
 .page-heading {
-  padding-top: var(--heading-space);
-}
-
-.page-heading {
-  padding-bottom: 26px;
   max-width: 800px;
+  padding-top: var(--heading-space);
+  padding-bottom: 26px;
 }
 
 .page-heading h1 {
@@ -286,11 +283,6 @@ nav a[aria-current] {
   font-size: 21px;
   line-height: 1.6;
   color: #e3ecfa;
-}
-
-/* The portrait stays in the Jekyll template so this theme needs no HTML changes. */
-.portrait {
-  display: none;
 }
 
 .hero-actions {
