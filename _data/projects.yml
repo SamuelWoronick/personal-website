@@ -1,11 +1,12 @@
-- title: "Java-Based Cron"
-  date: "2023-02-04"
-  url: "https://github.com/SamuelWoronick/JCron"
-
-  - title: "My Personal Website"
-  date: "2026-12-18"
-  url: "https://github.com/SamuelWoronick/personal-website"
-
-  - title: "Limited AI Reciprocity License"
-  date: "2026-12-18"
-  url: "https://github.com/SamuelWoronick/larl"
+---
+- title: Java-Based Cron
+  date: 2023-02-04
+  url: https://github.com/SamuelWoronick/JCron
+  
+- title: My Personal Website
+  date: 2026-12-18
+  url: https://github.com/SamuelWoronick/personal-website
+  
+- title: Limited AI Reciprocity License
+  date: 2026-12-18
+  url: https://github.com/SamuelWoronick/larl
