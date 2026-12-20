@@ -1,4 +1,11 @@
-# Example only. Replace with your own repository.
-- title: "Example Project"
-  date: "2026-12-17"
-  url: "https://github.com/octocat/Hello-World"
+- title: "Java-Based Cron"
+  date: "2023-02-04"
+  url: "https://github.com/SamuelWoronick/JCron"
+
+  - title: "My Personal Website"
+  date: "2026-12-18"
+  url: "https://github.com/SamuelWoronick/personal-website"
+
+  - title: "Limited AI Reciprocity License"
+  date: "2026-12-18"
+  url: "https://github.com/SamuelWoronick/larl"
